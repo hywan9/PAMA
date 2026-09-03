@@ -1,0 +1,6 @@
+__pycache__/
+checkpoints/
+dataset/
+results/
+test_results/
+result_long_term_forecast.txt
