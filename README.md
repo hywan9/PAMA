@@ -8,7 +8,7 @@ This repository provides a PyTorch implementation of **P**eriodicity **A**nchore
 
 ## Introduction
 
-Full self-attention gives every query access to the complete history, but it does not explicitly distinguish recent observations, multi-scale long-range dependencies, and recurring patterns. Purely local attention captures short-term continuity but can miss distant and periodic information.
+Full self-attention gives every query access to the complete history, but it does not explicitly distinguish recent observations, long-range dependencies, and recurring patterns. Purely local attention captures short-term continuity but can miss distant and periodic information.
 
 PAMA addresses this limitation by constructing a causal visible set for each query and combining three temporal priors:
 
@@ -17,7 +17,7 @@ $$
 $$
 
 - **Local dense window:** recent positions \(\{t-i\mid 1\leq i\leq w\}\).
-- **Dilated multi-scale anchors:** exponentially spaced positions \(\{t-2^k\mid 1\leq k\leq K\}\).
+- **Dilated anchors:** exponentially spaced positions \(\{t-2^k\mid 1\leq k\leq K\}\).
 - **Periodic anchors:** positions aligned with a predefined period \(\{t-mP\mid 1\leq m\leq M\}\).
 
 The current position is always retained, while future positions are masked. PAMA can be inserted into existing Transformer-based forecasting models without changing their forecasting heads or training objectives.

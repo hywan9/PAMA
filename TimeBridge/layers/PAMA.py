@@ -46,7 +46,7 @@ def build_pama_indices(
             if idx >= 0:
                 visible.add(idx)
 
-        # dilated multi-scale history
+        # dilated history
         for k in range(1, dilation_levels + 1):
             idx = t - (2**k)
             if idx >= 0:

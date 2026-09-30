@@ -1,4 +1,4 @@
-"""Periodic-Aware Multi-scale Attention mask construction."""
+"""Periodicity Anchored Masked Attention mask construction."""
 
 from typing import List, Optional
 
