@@ -1,10 +1,10 @@
-# PAMA: Periodicity Anchored Masked Attention for Long-Term Time Series Forecasting
+# PAMA (Neurocomputing 2027)
 
 <div align="center">
   <img src="figures/overview.png" alt="Overview of Periodicity Anchored Masked Attention" width="100%">
 </div>
 
-This repository provides a PyTorch implementation of **P**eriodicity **A**nchored **M**asked **A**ttention (PAMA), a structured attention mechanism for long-term time series forecasting.
+This repository provides the official PyTorch implementation of PAMA: [Periodicity anchored masked attention for long-term time series forecasting](https://www.sciencedirect.com/science/article/abs/pii/S0925231226025907).
 
 ## Introduction
 
@@ -16,22 +16,21 @@ $$
 \mathcal{W}(t) = \mathcal{W}_{\mathrm{local}}(t) \cup \mathcal{W}_{\mathrm{dilated}}(t) \cup \mathcal{W}_{\mathrm{periodic}}(t).
 $$
 
-- **Local dense window:** recent positions \(\{t-i\mid 1\leq i\leq w\}\).
-- **Dilated anchors:** exponentially spaced positions \(\{t-2^k\mid 1\leq k\leq K\}\).
-- **Periodic anchors:** positions aligned with a predefined period \(\{t-mP\mid 1\leq m\leq M\}\).
+- **Local dense window:** recent positions $\{t-i\mid 1\leq i\leq w\}$.
+- **Dilated anchors:** exponentially spaced positions $\{t-2^k\mid 1\leq k\leq K\}$.
+- **Periodic anchors:** positions aligned with a predefined period $\{t-mP\mid 1\leq m\leq M\}$.
 
 The current position is always retained, while future positions are masked. PAMA can be inserted into existing Transformer-based forecasting models without changing their forecasting heads or training objectives.
 
 ## PAMA integrations
 
-| Backbone | Integration site | Model name |
-| --- | --- | --- |
-| [PatchTST](./PatchTST) | Patch-level temporal self-attention | `PatchTST_PAMA` |
-| [DeformableTST](./DeformableTST) | Stage-wise temporal attention | `DeformableTST_PAMA` |
-| [TimeBridge](./TimeBridge) | Temporal self-attention in integrated-attention layers | `TimeBridge_PAMA` |
+| Backbone      | Integration site                                       | Model name           |
+| ------------- | ------------------------------------------------------ | -------------------- |
+| PatchTST      | Patch-level temporal self-attention                    | `PatchTST_PAMA`      |
+| DeformableTST | Stage-wise temporal attention                          | `DeformableTST_PAMA` |
+| TimeBridge    | Temporal self-attention in integrated-attention layers | `TimeBridge_PAMA`    |
 
 PAMA uses the token semantics of each backbone. For patch-based models, the period and window parameters are measured in patch-token units; for other backbones, they are measured at the corresponding temporal-attention resolution.
-
 
 ## Quickstart
 
@@ -52,12 +51,14 @@ Download the preprocessed datasets and place them under the shared `dataset/` di
 
 ## Train and evaluate
 
-All standard long-term forecasting launchers use an input length of 96 and evaluate prediction horizons 96, 192, 336, and 720. For example, the following commands run the ECL grid for the backbones:
+All standard long-term forecasting launchers use an input length of 96 and evaluate prediction horizons 96, 192, 336, and 720. From the repository root, the following commands run the ECL experiments with PatchTST:
 
 ```bash
-cd <baseline> 
+cd PatchTST
 bash scripts/ECL.sh
 ```
+
+To run the other backbones, replace `PatchTST` with `DeformableTST` or `TimeBridge`.
 
 ## PAMA configuration
 
@@ -72,12 +73,28 @@ The four PAMA parameters are exposed by all three model entry points:
 
 For example, a configuration with `local_window=4`, `dilation_levels=3`, `pama_period=6`, and `period_count=2` connects each query to itself, its recent four positions, offsets 2/4/8, and periodic offsets 6/12, after removing duplicate or out-of-range positions.
 
+## Citation
+
+If you find this repo useful in your research, please consider citing our paper as follows:
+
+```bibtex
+@article{WANG2027135192,
+  title = {Periodicity anchored masked attention for long-term time series forecasting},
+  journal = {Neurocomputing},
+  volume = {707},
+  pages = {135192},
+  year = {2027},
+  issn = {0925-2312},
+  doi = {10.1016/j.neucom.2026.135192},
+  url = {https://www.sciencedirect.com/science/article/pii/S0925231226025907},
+  author = {Haoyu Wang and Guoying Wang and Peiyu Tian and Nannan Feng and Lufeng Mo and Xiaomei Yi and Peng Wu},
+}
+```
+
 ## Acknowledgement
 
 This library is constructed based on the following repos:
 
-- PatchTST: https://github.com/yuqinie98/patchtst.
-
-- DeformableTST: https://github.com/luodhhh/DeformableTST.
-
-- TimeBridge: https://github.com/hank0626/timebridge.
+- [PatchTST](https://github.com/yuqinie98/patchtst)
+- [DeformableTST](https://github.com/luodhhh/DeformableTST)
+- [TimeBridge](https://github.com/hank0626/timebridge)
