@@ -42,7 +42,7 @@ cd PAMA
 
 conda create -n PAMA python=3.11 -y
 conda activate PAMA
-python3 -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
 ## Data preparation
